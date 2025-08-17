@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1_M2_004 : Le Temps de Travail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* Deep Blue Night */
+            color: #E0E0E0; /* Cream text */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 420px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .section-card {
+            background-color: #1E293B; /* Darker blue for cards */
+            border: 1px solid #334155; /* Subtle blue border */
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.5), 0 5px 10px -2px rgba(0, 0, 0, 0.3);
+        }
+        .definition-box {
+            background-color: #1E293B;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #00BFFF; /* Deep Sky Blue for accent */
+        }
+        .flow-concept {
+            background-color: #334155; /* Medium dark blue for flow */
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: bold;
+            color: #E0E0E0;
+        }
+        .flow-arrow-icon {
+            color: #FF69B4; /* Hot Pink for vibrant arrow */
+            font-size: 2rem;
+            line-height: 1;
+        }
+        .bright-text {
+            color: #000000; /* Black text for bright backgrounds */
+        }
+        .bright-bg {
+            background-color: #FFD700; /* Yellow */
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Custom Vibrant Luxury -->
+    <!-- Colors: Fuchsia (#FF00FF), Rose-Violet (#C71585), Bordeaux (#8B0000), Orange (#FFA500), Yellow (#FFD700), Green (#00FF7F), Blue (#00BFFF) -->
+    <!-- Accent Colors for Charts (more vibrant tints/shades of main palette) -->
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-12">
+            <h1 class="text-4xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#FF00FF] via-[#00BFFF] to-[#FFA500] mb-4">Temps de Travail & Repos</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">B1_M2_004 : Décryptage des règles clés pour employeurs et salariés</p>
+            <p class="text-md text-gray-400 mt-4">Conçu par <span class="font-bold text-[#00FF7F]">Mathilde Martine PAISLEY</span></p>
+        </header>
+
+        <section class="my-16 section-card">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#00FF7F]">Introduction : L'Équilibre Essentiel</h2>
+            <p class="text-center text-gray-400 mb-12 max-w-2xl mx-auto">La gestion du temps de travail et de repos est un pilier du droit social français. Elle vise à protéger la santé des salariés tout en assurant la flexibilité nécessaire aux entreprises. Comprendre ces règles est fondamental pour la conformité et l'harmonie sociale.</p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                <div class="flow-concept">Temps de Travail</div>
+                <div class="flow-arrow-icon">↔️</div>
+                <div class="flow-concept">Temps de Repos</div>
+            </div>
+            <p class="text-center text-gray-400 mt-8 max-w-2xl mx-auto">Ces deux notions sont indissociables et encadrées par une législation stricte (Code du travail, conventions collectives).</p>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">1. Le Temps de Travail Effectif : Au-delà de la Présence</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Le temps de travail effectif n'est pas simplement le temps passé dans l'entreprise, mais la période où le salarié est à la disposition de l'employeur et sous ses directives. Certaines périodes spécifiques sont soumises à des règles particulières.</p>
+
+            <div class="definition-box mb-8">
+                <h3 class="text-xl font-bold mb-2 text-[#00BFFF]">Définition Légale</h3>
+                <p class="text-gray-300">Selon l'<b>Article L3121-1 du Code du travail</b>, le temps de travail effectif est la période pendant laquelle le salarié se trouve à la disposition de l'employeur et doit se conformer à ses directives sans pouvoir vaquer librement à ses occupations personnelles.</p>
+                <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033020612" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline text-sm">Voir l'article sur Légifrance</a>
+            </div>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Périodes Spécifiques & Leur Traitement</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🗺️</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Temps de Trajet</p>
+                    <p class="text-sm text-gray-300"><b>Domicile-travail :</b> Non effectif. <b>Entre deux lieux de travail :</b> Effectif. <b>Dépassement trajet normal :</b> Contrepartie.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">👔</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Habillage/Déshabillage</p>
+                    <p class="text-sm text-gray-300">Non effectif, sauf si tenue imposée et revêtue sur lieu de travail (donne droit à contrepartie). <a href="https://code.travail.gouv.fr/fiche-question/le-temps-d-habillage-et-de-deshabillage-est-il-du-temps-de-travail-effectif-ou-doit-il-faire-l-objet-d-une-contrepartie" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">☕</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Pauses & Repas</p>
+                    <p class="text-sm text-gray-300">Non effectif, sauf si le salarié reste à disposition de l'employeur. Pause minimale de <b>20 min après 6h de travail</b> (Art. L3121-33 Code du travail).</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">📞</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Astreintes</p>
+                    <p class="text-sm text-gray-300">Période où le salarié doit pouvoir intervenir rapidement sans être sur lieu de travail. Le temps d'intervention est effectif, le reste donne lieu à contrepartie. <a href="https://code.travail.gouv.fr/fiche-question/qu-est-ce-qu-une-periode-d-astreinte" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500 mt-6">
+                <b>Exemple :</b> Chez "Les Mini Vénère", Cédric, consultant DevOps, est d'astreinte. Il peut rester chez lui, mais doit être prêt à intervenir. S'il doit se déplacer pour résoudre un incident, ce temps de trajet et d'intervention est compté comme temps de travail effectif et rémunéré.
+            </p>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">2. Les Durées Légales du Travail : Les Cadres Fixés par la Loi</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">La loi encadre strictement la durée du travail pour protéger les salariés. Ces limites s'appliquent à la plupart des employeurs et salariés, avec quelques exceptions notables.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Les Limites Cruciales</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 mb-6">
+                        <li><b>Durée légale hebdomadaire :</b> <b>35 heures</b> (Art. L3121-27 Code du travail). Au-delà, ce sont des heures supplémentaires.</li>
+                        <li><b>Durée maximale quotidienne :</b> <b>10 heures</b> (Art. L3121-18 Code du travail).</li>
+                        <li><b>Durée maximale hebdomadaire (sur 1 semaine) :</b> <b>48 heures</b> (Art. L3121-20 Code du travail).</li>
+                        <li><b>Durée maximale hebdomadaire (moyenne sur 12 semaines) :</b> <b>44 heures</b> (Art. L3121-22 Code du travail).</li>
+                        <li><b>Repos quotidien :</b> Minimum <b>11 heures consécutives</b> entre deux journées de travail (Art. L3131-1 Code du travail).</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Eloïse, consultante marketing digital chez "Les Mini Vénère", travaille sur un projet intense. Même si elle fait des heures supplémentaires, Mathilde Martine Paisley doit veiller à ce qu'elle ne dépasse pas les 10 heures par jour et qu'elle ait bien ses 11 heures de repos quotidien.
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="maxDurationChart"></canvas>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Exceptions et Sanctions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="definition-box border-l-4 border-[#FFD700]">
+                    <h4 class="text-xl font-bold mb-2 text-[#FFD700]">Mineurs</h4>
+                    <p class="text-gray-300 text-sm">Règles plus protectrices : max <b>8h/jour</b>, <b>35h/semaine</b>. Repos quotidien de <b>12h</b> (14h pour -16 ans). <a href="https://code.travail.gouv.fr/fiche-question/quelles-sont-les-regles-applicables-a-la-duree-du-travail-des-jeunes-travailleurs" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+                <div class="definition-box border-l-4 border-[#C71585]">
+                    <h4 class="text-xl font-bold mb-2 text-[#C71585]">Sanctions</h4>
+                    <p class="text-gray-300 text-sm">Le non-respect de ces règles peut entraîner des amendes de <b>750 € à 1 500 € par salarié concerné</b> (contraventions de 4e ou 5e classe). <a href="https://www.legifrance.gouv.fr/codes/id/LEGITEXT000006072050/2025-01-01" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Légifrance - Code du travail</a></p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">3. Les Conventions de Forfait & Horaires d'Équivalence</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Ces dispositifs permettent d'adapter le décompte du temps de travail à la réalité de certaines professions ou organisations, en s'éloignant des 35 heures hebdomadaires classiques.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Les Conventions de Forfait : Flexibilité pour l'Autonomie</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <p class="text-gray-300 mb-4">Un accord entre employeur et salarié pour une rémunération forfaitaire, incluant un certain nombre d'heures supplémentaires ou un nombre de jours travaillés. Nécessite un écrit et l'accord du salarié. Concerne principalement les cadres autonomes et certains non-cadres autonomes.</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-1 mt-2">
+                        <li><b>Forfait en heures :</b> Hebdomadaire, mensuel ou annuel (ex: 39h/semaine rémunérées avec les majorations).</li>
+                        <li><b>Forfait en jours :</b> Annuel, limité à <b>218 jours par an</b> (Art. L3121-58 Code du travail). Les salariés en forfait jours ne sont pas soumis aux durées maximales quotidiennes et hebdomadaires, mais doivent respecter les repos quotidiens et hebdomadaires.</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Thierry, consultant DevOps chez "Les Mini Vénère", est en forfait jours. Il organise son temps de travail sur 218 jours par an, ce qui lui offre une grande autonomie, mais il doit toujours respecter ses 11h de repos quotidien et 35h de repos hebdomadaire.
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="forfaitTypeChart"></canvas>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Les Horaires d'Équivalence : Spécificités Sectorielles</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF]">
+                <p class="text-gray-300 mb-2">Un régime spécifique à certaines professions (ex: hôtellerie, restauration, transport routier) où des périodes d'inactivité sont comprises dans le temps de travail. Une durée de présence supérieure à 35h est alors considérée comme équivalente à 35h de travail effectif. Les heures au-delà de cette équivalence sont des heures supplémentaires.</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Un chauffeur chez un prestataire de "Les Mini Vénère" peut avoir un horaire d'équivalence de 39h. Cela signifie que ses 39h de présence sont considérées comme 35h de travail effectif. Les heures au-delà de 39h sont alors des heures supplémentaires.
+                </p>
+                <a href="https://code.travail.gouv.fr/fiche-question/qu-est-ce-qu-un-regime-d-equivalence" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline text-sm">Code du Travail Numérique</a>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">4. L'Organisation Spécifique du Temps de Travail</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Au-delà des durées légales, les entreprises peuvent organiser le temps de travail de diverses manières pour s'adapter à leurs besoins opérationnels, tout en respectant les cadres légaux.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Répartition & Aménagement</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">📅</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Répartition Hebdomadaire</p>
+                    <p class="text-sm text-gray-300">Organisation des 35h sur 4, 5 ou 6 jours. L'horaire collectif doit être affiché. Possibilité d'horaires individualisés.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🔄</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Aménagement du Temps de Travail</p>
+                    <p class="text-sm text-gray-300">Répartition sur une période > 1 semaine (jusqu'à 3 ans par accord). Permet d'adapter les horaires aux variations d'activité (annualisation). <a href="https://code.travail.gouv.fr/fiche-question/qu-est-ce-que-l-amenagement-du-temps-de-travail" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Travail de Nuit & en Soirée</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🌙</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Travail de Nuit</p>
+                    <p class="text-sm text-gray-300">Période d'au moins 9h consécutives incluant minuit-5h (entre 21h et 7h). Justifié par nécessité. Contreparties (repos compensateur, compensation salariale), surveillance médicale spécifique, priorité sur poste de jour. <a href="https://code.travail.gouv.fr/fiche-question/quelles-sont-les-regles-applicables-au-travail-de-nuit" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🌆</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Travail en Soirée</p>
+                    <p class="text-sm text-gray-300">Entre 21h et minuit, dans les zones touristiques internationales. Volontariat du salarié, rémunération doublée et repos compensateur. <a href="https://www.urssaf.fr/portail/home/employeur/declarer-et-payer/le-travail-en-soiree.html" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">URSSAF.fr</a></p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Le Compte Épargne-Temps (CET) : Gérez Votre Temps Libre</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF] mb-8">
+                <p class="text-gray-300 mb-2">Le CET permet de capitaliser des jours de congés ou de repos non pris (au-delà de la 5e semaine de congés payés), ainsi que certains éléments de rémunération (primes). Ces droits peuvent être utilisés pour prendre des congés supplémentaires rémunérés, financer des périodes d'absence, ou être monétisés.</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Muriel, consultante RH chez "Les Mini Vénère", a accumulé des jours de RTT sur son CET. Elle peut choisir de les utiliser pour prendre une semaine de congé supplémentaire ou demander la monétisation d'une partie de ces jours pour un complément de salaire.
+                </p>
+                <a href="https://www.service-public.fr/particuliers/vosdroits/F2305" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline text-sm">Service-public.fr - CET</a>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">5. Les Heures Supplémentaires : Au-delà de la Règle</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Les heures supplémentaires sont les heures travaillées au-delà de la durée légale (35h) ou de la durée équivalente. Elles sont strictement encadrées et donnent droit à des compensations spécifiques.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Régime & Compensations</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2 mb-6">
+                        <li><b>Majoration de salaire :</b>
+                            <ul class="list-circle list-inside ml-4">
+                                <li><b>+25%</b> pour les 8 premières heures (36e à 43e heure).</li>
+                                <li><b>+50%</b> au-delà de la 43e heure.</li>
+                            </ul>
+                            Ces taux peuvent être différents par accord collectif, mais ne peuvent être inférieurs à 10%.
+                        </li>
+                        <li><b>Exonérations (2025) :</b> Les heures supplémentaires sont exonérées d'impôt sur le revenu (jusqu'à 7 500 €/an) et bénéficient d'une réduction des cotisations sociales salariales. <a href="https://www.urssaf.fr/portail/home/employeur/calculer-les-cotisations/les-elements-a-prendre-en-compte/les-heures-supplementaires.html" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">URSSAF.fr</a></li>
+                        <li><b>Contrepartie Obligatoire en Repos (COR) :</b> Au-delà du contingent annuel (généralement <b>220 heures</b> par salarié), les heures supplémentaires donnent droit à un repos supplémentaire : <b>50%</b> des heures pour entreprises < 20 salariés, <b>100%</b> pour entreprises > 20 salariés.</li>
+                        <li><b>Repos Compensateur de Remplacement (RCR) :</b> Possibilité de remplacer le paiement des heures sup par un repos équivalent (ex: 1h sup à 25% = 1h15 de repos).</li>
+                    </ul>
+                    <p class="text-sm text-gray-500 mt-4">
+                        <b>Exemple :</b> Laurent, consultant web chez "Les Mini Vénère", a effectué 42 heures la semaine dernière. Ses 7 heures supplémentaires (au-delà de 35h) seront majorées de 25% et bénéficieront des exonérations fiscales et sociales en vigueur en 2025.
+                    </p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="overtimeMajorationChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-16 border-gray-700">
+
+        <section class="my-20 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#FF00FF]">6. Le Temps de Repos : Essentiel pour l'Équilibre</h2>
+            <p class="text-center text-gray-400 mb-8 max-w-3xl mx-auto">Au-delà du temps de travail, les périodes de repos sont cruciales pour la santé et le bien-être des salariés. Elles sont également strictement réglementées.</p>
+
+            <h3 class="text-2xl font-bold mb-6 text-[#00FF7F]">Repos Hebdomadaire & Jours Fériés</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🗓️</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Repos Hebdomadaire</p>
+                    <p class="text-sm text-gray-300">Minimum <b>35 heures consécutives</b> (11h de repos quotidien + 24h de repos hebdomadaire). En principe le dimanche. Nombreuses dérogations existent (activités spécifiques, zones touristiques...). <a href="https://code.travail.gouv.fr/fiche-question/quelles-sont-les-regles-applicables-au-repos-hebdomadaire" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Code du Travail Numérique</a></p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🎉</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Jours Fériés</p>
+                    <p class="text-sm text-gray-300"><b>11 jours légaux</b>. Le <b>1er mai</b> est obligatoirement chômé et payé double si travaillé. Les autres jours fériés ne sont pas forcément chômés ni majorés, sauf accord ou usage. <a href="https://www.service-public.fr/particuliers/vosdroits/F2405" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Service-public.fr</a></p>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Congés Payés : Votre Droit aux Vacances</h3>
+            <div class="definition-box border-l-4 border-[#00BFFF] mb-8">
+                <p class="text-gray-300 mb-2">Tout salarié acquiert <b>2,5 jours ouvrables de congés payés par mois de travail effectif</b>, soit 30 jours ouvrables (5 semaines) pour une année complète. L'indemnité de congés payés est calculée selon la méthode la plus favorable au salarié (règle du 1/10e ou maintien de salaire).</p>
+                <p class="text-sm text-gray-500 mt-4">
+                    <b>Exemple :</b> Eloïse, après une année complète de travail chez "Les Mini Vénère", a acquis ses 30 jours ouvrables de congés payés. Mathilde Martine Paisley calculera son indemnité en comparant la règle du 1/10e de sa rémunération brute annuelle et le salaire qu'elle aurait perçu si elle avait travaillé, en retenant le montant le plus élevé.
+                </p>
+                <a href="https://code.travail.gouv.fr/fiche-question/comment-sont-calculs-les-conges-payes" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline text-sm">Code du Travail Numérique</a>
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8 mb-6 text-[#00FF7F]">Autres Congés : Pour Chaque Étape de Vie</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">👨‍👩‍👧‍👦</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Événements Familiaux</p>
+                    <p class="text-sm text-gray-300">Mariage/PACS, naissance/adoption, décès d'un proche... (durées variables selon l'événement et la convention collective). <a href="https://www.service-public.fr/particuliers/vosdroits/F2275" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Service-public.fr</a></p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">🎓</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Formation</p>
+                    <p class="text-sm text-gray-300">Congé de formation économique, sociale et syndicale, congé pour examen, etc.</p>
+                </div>
+                <div class="concept-card bg-[#2A2A2A]">
+                    <span class="text-4xl mb-2 block">💡</span>
+                    <p class="text-lg font-bold text-[#FFD700]">Création d'Entreprise</p>
+                    <p class="text-sm text-gray-300">Possibilité de bénéficier d'un congé ou d'une période à temps partiel pour créer ou reprendre une entreprise. <a href="https://www.service-public.fr/particuliers/vosdroits/F2305" target="_blank" class="text-[#00BFFF] hover:text-[#ADD8E6] underline">Service-public.fr</a></p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-16 py-8 border-t border-gray-700">
+            <p class="text-gray-500">Infographie réalisée par Mathilde Martine PAISLEY. Données de visualisation à titre illustratif.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const FONT_COLOR = '#E0E0E0'; /* Cream text for dark background */
+            const GRID_COLOR = '#334155'; /* Adapted to new blue night background */
+
+            const wrapLabel = (label) => {
+                const maxLength = 16;
+                if (label.length <= maxLength) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + word).length > maxLength) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                });
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultPlugins = {
+                legend: {
+                    labels: {
+                        color: FONT_COLOR,
+                        font: {
+                            size: 14
+                        }
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            };
+
+            // Chart for "Durées Légales du Travail"
+            const maxDurationCtx = document.getElementById('maxDurationChart').getContext('2d');
+            new Chart(maxDurationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Quotidienne', 'Hebdomadaire (1 sem.)', 'Hebdomadaire (12 sem.)'].map(wrapLabel),
+                    datasets: [
+                        {
+                            label: 'Adultes (heures)',
+                            data: [10, 48, 44],
+                            backgroundColor: 'rgba(0, 191, 255, 0.8)', /* Deep Sky Blue */
+                            borderColor: '#00BFFF',
+                            borderWidth: 1,
+                            borderRadius: 5
+                        },
+                        {
+                            label: 'Mineurs (heures)',
+                            data: [8, 35, 40], /* 40h for mineurs on 12 weeks is a common derogation, default is 35h */
+                            backgroundColor: 'rgba(255, 0, 255, 0.8)', /* Fuchsia */
+                            borderColor: '#FF00FF',
+                            borderWidth: 1,
+                            borderRadius: 5
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: GRID_COLOR
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: GRID_COLOR
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        }
+                    },
+                    plugins: defaultPlugins
+                }
+            });
+
+            // Chart for "Conventions de Forfait"
+            const forfaitTypeCtx = document.getElementById('forfaitTypeChart').getContext('2d');
+            new Chart(forfaitTypeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Forfait en Jours (218 jours)', 'Forfait en Heures (Annuel)', 'Autres Forfaits en Heures'].map(wrapLabel),
+                    datasets: [{
+                        data: [55, 30, 15], /* Illustrative distribution */
+                        backgroundColor: [
+                            'rgba(255, 165, 0, 0.8)',   /* Orange */
+                            'rgba(0, 255, 127, 0.8)',   /* Spring Green */
+                            'rgba(199, 21, 133, 0.8)'   /* Rose-Violet */
+                        ],
+                        borderColor: [
+                            '#FFA500',
+                            '#00FF7F',
+                            '#C71585'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: defaultPlugins
+                }
+            });
+
+            // Chart for "Heures Supplémentaires : Majoration"
+            const overtimeMajorationCtx = document.getElementById('overtimeMajorationChart').getContext('2d');
+            new Chart(overtimeMajorationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Premières 8h (+25%)', 'Au-delà de 8h (+50%)'].map(wrapLabel),
+                    datasets: [{
+                        label: 'Taux de Majoration',
+                        data: [25, 50],
+                        backgroundColor: [
+                            'rgba(255, 215, 0, 0.8)', /* Gold (Yellow) */
+                            'rgba(139, 0, 0, 0.8)'    /* Dark Red (Bordeaux) */
+                        ],
+                        borderColor: [
+                            '#FFD700',
+                            '#8B0000'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                color: GRID_COLOR
+                            },
+                            ticks: {
+                                color: FONT_COLOR,
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: FONT_COLOR
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...defaultPlugins,
+                        legend: {
+                           display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
